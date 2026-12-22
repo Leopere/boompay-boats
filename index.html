@@ -40,8 +40,47 @@
       document.head.appendChild(sdk);
     })();
   </script>
+<script>
+// Queue page views while the vendor libraries load asynchronously.
+(() => {
+  function loadPixel(src) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.referrerPolicy = 'no-referrer';
+    script.src = src;
+    document.head.appendChild(script);
+  }
+
+  if (!window.rdt) {
+    const rdt = window.rdt = function () {
+      if (rdt.sendEvent) rdt.sendEvent.apply(rdt, arguments);
+      else rdt.callQueue.push(arguments);
+    };
+    rdt.callQueue = [];
+    loadPixel('https://www.redditstatic.com/ads/pixel.js');
+    rdt('init', 'a2_k8btquh1gl6q');
+    rdt('track', 'PageVisit');
+  }
+
+  if (!window.fbq) {
+    const fbq = window.fbq = function () {
+      if (fbq.callMethod) fbq.callMethod.apply(fbq, arguments);
+      else fbq.queue.push(arguments);
+    };
+    window._fbq = window._fbq || fbq;
+    fbq.push = fbq;
+    fbq.loaded = true;
+    fbq.version = '2.0';
+    fbq.queue = [];
+    loadPixel('https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2390926171687223');
+    fbq('track', 'PageView');
+  }
+})();
+</script>
 </head>
 <body>
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=2390926171687223&amp;ev=PageView&amp;noscript=1"></noscript>
   <main>
     <h1>BoomPay</h1>
     <p>boompay.boats is an alias for BoomPay.</p>
