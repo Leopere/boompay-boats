@@ -9,7 +9,7 @@
   <meta http-equiv="refresh" content="1; url=https://boompay.ca/">
   <link rel="stylesheet" href="/assets/style.css">
   <noscript><meta http-equiv="refresh" content="0; url=https://boompay.ca/"></noscript>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZC5PZVT1XH"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-65ZD7BBSEB"></script>
   <script>
     // Give the analytics tags a brief window, even if one is blocked.
     setTimeout(() => location.replace('https://boompay.ca/'), 500);
@@ -17,7 +17,7 @@
       window.dataLayer = window.dataLayer || [];
       function gtag() { window.dataLayer.push(arguments); }
       gtag('js', new Date());
-      gtag('config', 'G-ZC5PZVT1XH', {
+      gtag('config', 'G-65ZD7BBSEB', {
         page_location: location.origin + location.pathname,
         page_referrer: document.referrer.split(/[?#]/)[0]
       });
@@ -34,6 +34,7 @@
           capture_pageleave: true,
           person_profiles: 'always'
         });
+        window.posthog.register({ site: 'boompay.boats' });
       };
       document.head.appendChild(sdk);
     })();
